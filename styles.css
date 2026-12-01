@@ -317,4 +317,56 @@ main > section + section {
   .project .button {
     width: 100%;
   }
+}[hidden] {
+  display: none !important;
+}
+
+.project-filter {
+  margin-bottom: 2rem;
+}
+
+.project-filter label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+}
+
+.project-filter select {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.project-filter select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+#filter-status {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 650;
+  list-style: none;
 }

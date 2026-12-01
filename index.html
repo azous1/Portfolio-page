@@ -6,6 +6,7 @@
   <meta name="description" content="Sefin Azou studiert Digital Business & AI an der BFH. Entdecke seine Projekte und technischen Kenntnisse.">
   <title>Sefin Azou | Digital Business &amp; AI Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
@@ -68,81 +69,158 @@
     <section aria-labelledby="projekte">
       <h2 id="projekte">Projekte</h2>
 
-      <article class="project" aria-labelledby="grenzgruen-title">
-        <h3 id="grenzgruen-title">GrenzGrün</h3>
+      <div class="project-filter" id="project-filter" hidden>
+        <label for="technology-filter">Nach Technologie filtern</label>
 
-        <p>
-          Ein BFH-Teamprojekt zur Visualisierung von Einsatzrouten
-          und potenziell priorisierbaren Ampeln in Bern.
-        </p>
+        <select id="technology-filter">
+          <option value="all">Alle Technologien</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="javascript">JavaScript</option>
+          <option value="leaflet">Leaflet</option>
+        </select>
 
-        <figure class="project-figure">
-          <img
-            src="./images/grenzgruen.png"
-            alt="GrenzGrün-Prototyp mit einer grünen Einsatzroute, einem Fahrzeug und Ampelmarkierungen auf einer Karte von Bern."
-            width="1917"
-            height="930"
-            loading="lazy"
-          >
-          <figcaption>
-            Einsatzkarte des Prototyps. Basiskarte und kleine
-            Ampelmarkierungen stammen aus OpenStreetMap.
-            Die Ampelpriorisierung wird simuliert.
-          </figcaption>
-        </figure>
+        <p id="filter-status" role="status"></p>
+      </div>
 
-        <div class="project-details">
-          <section aria-labelledby="grenzgruen-idee">
-            <h4 id="grenzgruen-idee">Die Idee</h4>
-            <p>
-              Einsatzfahrzeuge können an Kreuzungen Zeit verlieren.
-              GrenzGrün untersucht, wie eine digitale Anwendung
-              Einsatzrouten und eine mögliche Ampelpriorisierung
-              verständlich darstellen kann.
-            </p>
-          </section>
-
-          <section aria-labelledby="grenzgruen-prototyp">
-            <h4 id="grenzgruen-prototyp">Der Prototyp</h4>
-            <p>
-              Die Webanwendung zeigt eine Route, ein Einsatzfahrzeug
-              und Ampelmarkierungen auf einer interaktiven Karte.
-              Szenarien veranschaulichen unter anderem Verzögerungen
-              und spontane Routenänderungen.
-              Der Verkehrsrechner und die Priorisierung werden
-              simuliert.
-            </p>
-          </section>
-
-          <section aria-labelledby="grenzgruen-beitrag">
-            <h4 id="grenzgruen-beitrag">Mein Beitrag</h4>
-            <p>
-              Ich beschäftige mich mit den benötigten Datenquellen
-              und Schnittstellen und arbeite am Mockup sowie an der
-              Zielarchitektur. Als Scrum Master unterstütze ich
-              die Planung und Zusammenarbeit im Team.
-            </p>
-          </section>
-
-          <section aria-labelledby="grenzgruen-erkenntnis">
-            <h4 id="grenzgruen-erkenntnis">Meine Erkenntnis</h4>
-            <p>
-              Bei der Konzeption wurde deutlich, wie wichtig es ist,
-              verfügbare Daten und offene Schnittstellenfragen früh
-              zu klären. Eine echte Anbindung an den Verkehrsrechner
-              der Stadt Bern erfordert weitere technische und
-              organisatorische Abklärungen.
-            </p>
-          </section>
-        </div>
-
-        <a
-          class="button"
-          href="https://grenzgruendynamicvercel.vercel.app/"
+      <div class="project-list">
+        <article
+          class="project"
+          data-technologies="html css javascript leaflet"
+          aria-labelledby="grenzgruen-title"
         >
-          GrenzGrün-Prototyp öffnen
-        </a>
-      </article>
+          <h3 id="grenzgruen-title">GrenzGrün</h3>
+
+          <p>
+            Ein BFH-Teamprojekt zur Visualisierung von Einsatzrouten
+            und potenziell priorisierbaren Ampeln in Bern.
+          </p>
+
+          <ul class="technology-list" aria-label="Eingesetzte Technologien">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Leaflet</li>
+          </ul>
+
+          <figure class="project-figure">
+            <img
+              src="./images/grenzgruen.png"
+              alt="GrenzGrün-Prototyp mit Einsatzroute, Fahrzeug und Ampelmarkierungen auf einer Karte von Bern."
+              width="1587"
+              height="902"
+              loading="lazy"
+            >
+            <figcaption>
+              Einsatzkarte des Prototyps. Basiskarte und kleine
+              Ampelmarkierungen stammen aus OpenStreetMap.
+              Fahrzeugdaten und Ampelpriorisierung werden simuliert.
+            </figcaption>
+          </figure>
+
+          <div class="project-details">
+            <section aria-labelledby="grenzgruen-idee">
+              <h4 id="grenzgruen-idee">Die Idee</h4>
+              <p>
+                Einsatzfahrzeuge können an Kreuzungen Zeit verlieren.
+                GrenzGrün untersucht, wie eine digitale Anwendung
+                Einsatzrouten und eine mögliche Ampelpriorisierung
+                verständlich darstellen kann.
+              </p>
+            </section>
+
+            <section aria-labelledby="grenzgruen-prototyp">
+              <h4 id="grenzgruen-prototyp">Der Prototyp</h4>
+              <p>
+                Die Webanwendung zeigt eine vorbereitete Strassenroute,
+                ein simuliertes Einsatzfahrzeug und Ampelmarkierungen.
+                Testsituationen veranschaulichen Fahrzeughalt,
+                Routenänderungen und konkurrierende Fahrzeuge.
+                Ein Kreuzungsdetail und ein Ereignisprotokoll machen
+                die simulierten Abläufe nachvollziehbar.
+              </p>
+            </section>
+
+            <section aria-labelledby="grenzgruen-beitrag">
+              <h4 id="grenzgruen-beitrag">Mein Beitrag</h4>
+              <p>
+                Ich beschäftige mich mit den benötigten Datenquellen
+                und Schnittstellen und arbeite am Mockup sowie an der
+                Zielarchitektur. Als Scrum Master unterstütze ich
+                die Planung und Zusammenarbeit im Team.
+              </p>
+            </section>
+
+            <section aria-labelledby="grenzgruen-erkenntnis">
+              <h4 id="grenzgruen-erkenntnis">Meine Erkenntnis</h4>
+              <p>
+                Bei der Konzeption wurde deutlich, wie wichtig es ist,
+                verfügbare Daten und offene Schnittstellenfragen früh
+                zu klären. Eine echte Anbindung an den Verkehrsrechner
+                der Stadt Bern erfordert weitere technische und
+                organisatorische Abklärungen.
+              </p>
+            </section>
+          </div>
+
+          <a
+            class="button"
+            href="https://grenzgruendynamicvercel.vercel.app/"
+          >
+            GrenzGrün-Prototyp öffnen
+          </a>
+        </article>
+
+        <article
+          class="project"
+          data-technologies="html css javascript"
+          aria-labelledby="portfolio-title"
+        >
+          <h3 id="portfolio-title">Mein Webportfolio</h3>
+
+          <p>
+            Diese Website entsteht als Einzelarbeit im Modul
+            Web Engineering an der Berner Fachhochschule.
+            Sie stellt meine Projekte und meinen Beitrag dazu vor.
+          </p>
+
+          <ul class="technology-list" aria-label="Eingesetzte Technologien">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+
+          <div class="project-details">
+            <section aria-labelledby="portfolio-umsetzung">
+              <h4 id="portfolio-umsetzung">Die Umsetzung</h4>
+              <p>
+                Semantisches HTML strukturiert die Inhalte.
+                CSS Grid, Flexbox und Media Queries passen das
+                Layout an verschiedene Bildschirmgrössen an.
+                Ein JavaScript-Filter ermöglicht die Auswahl
+                der Projekte nach Technologie.
+              </p>
+            </section>
+
+            <section aria-labelledby="portfolio-entwicklung">
+              <h4 id="portfolio-entwicklung">Die Entwicklung</h4>
+              <p>
+                Ich entwickle die Seite schrittweise in VS Code,
+                prüfe die Darstellung in den Browser-Entwicklertools
+                und dokumentiere Änderungen durch GitHub-Commits.
+                Veröffentlicht wird das Portfolio über GitHub Pages.
+              </p>
+            </section>
+          </div>
+
+          <a
+            class="button"
+            href="https://github.com/azous1/Portfolio-page"
+          >
+            Quellcode auf GitHub ansehen
+          </a>
+        </article>
+      </div>
     </section>
 
     <section aria-labelledby="kenntnisse">
@@ -151,6 +229,7 @@
       <ul class="skills-list">
         <li>HTML für die Struktur dieser Website</li>
         <li>CSS für Gestaltung und flexible Layouts</li>
+        <li>JavaScript für den Projektfilter</li>
         <li>Python und SQL aus dem Studium</li>
       </ul>
     </section>
