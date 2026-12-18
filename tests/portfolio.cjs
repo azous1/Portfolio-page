@@ -233,6 +233,39 @@ async function main() {
       }
     });
 
+
+    await test("Suche ist unabhängig von Grossschreibung und Umlauten", async page => {
+      await page.goto(address);
+      await page.fill("#project-search", "GRENZGRUN");
+      assert.equal(await page.locator(".project:visible").count(), 1);
+      assert.equal(await page.locator("#grenzgruen-title").isVisible(), true);
+      await page.fill("#project-search", "  ARCHITEKTUR   ");
+      assert.equal(await page.locator(".project:visible").count(), 1);
+    });
+
+    await test("Suche und Technologie werden kombiniert und zurückgesetzt", async page => {
+      await page.goto(address);
+      await page.selectOption("#technology-filter", "leaflet");
+      await page.fill("#project-search", "webportfolio");
+      assert.equal(await page.locator(".project:visible").count(), 0);
+      assert.match(await page.locator("#filter-status").textContent(), /Keine passenden Projekte/);
+      await page.locator("#filter-reset").click();
+      assert.equal(await page.locator(".project:visible").count(), 2);
+      assert.equal(await page.inputValue("#project-search"), "");
+      assert.equal(await page.inputValue("#technology-filter"), "all");
+      assert.equal(await page.locator("#project-search").evaluate(e => document.activeElement === e), true);
+    });
+
+    await test("Suche ist nach dem Laden von GitHub-Daten weiterhin stabil", async page => {
+      await mockApi(page);
+      await page.goto(address);
+      await page.locator("#github-load").click();
+      await page.locator("#github-results").waitFor({ state: "visible" });
+      await page.fill("#project-search", "architektur");
+      assert.equal(await page.locator("#grenzgruen-title").isVisible(), true);
+      assert.equal(await page.locator("#portfolio-title").isHidden(), true);
+    });
+
     for (const width of [320, 375, 768, 1024, 1440, 1920]) {
       await test("Responsive Ansicht mit API-Daten bei " + width + " Pixeln", async page => {
         await page.setViewportSize({ width, height: 900 });

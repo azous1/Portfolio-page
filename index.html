@@ -83,10 +83,15 @@
           <option value="leaflet">Leaflet</option>
         </select>
 
+        <label for="project-search">Projekt suchen</label>
+        <input id="project-search" type="search" maxlength="120"
+          placeholder="Zum Beispiel GrenzGrün oder Architektur"
+          aria-controls="project-list">
+        <button class="secondary-button" id="filter-reset" type="button">Filter zurücksetzen</button>
         <p id="filter-status" role="status"></p>
       </div>
 
-      <div class="project-list">
+      <div class="project-list" id="project-list">
         <article
           class="project"
           data-technologies="html css javascript leaflet"
@@ -201,7 +206,7 @@
                 CSS Grid, Flexbox und Media Queries passen das
                 Layout an verschiedene Bildschirmgrössen an.
                 Ein JavaScript-Filter ermöglicht die Auswahl
-                der Projekte nach Technologie. Die GitHub-Anbindung kombiniert
+                der Projekte nach Technologie und Suchbegriff. Die GitHub-Anbindung kombiniert
                 Repository-, Sprach- und Commit-Daten. Ein Diagramm zeigt
                 die Sprachanteile des Repositorys.
               </p>
