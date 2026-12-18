@@ -46,7 +46,7 @@ npm test
 
 Das Testskript startet und beendet seinen lokalen Webserver selbst. Die Tests ersetzen API-Antworten durch kontrollierte Testdaten. Dadurch bleiben Fehlerfälle und Seitennavigation reproduzierbar und verbrauchen kein API-Kontingent.
 
-19 Browserprüfungen wurden am 18.12.2026 mit Playwright 1.62.1 und Chromium 158 erfolgreich ausgeführt. Abgedeckt sind Filter, Navigation, Bild, Prototyp-Link, API-Daten, Diagramm, Pagination, Cache, Fehler mit erneutem Versuch, Erhalt der Liste bei Seitenfehlern, fehlende Bibliothek, leere Sprachdaten, sichere Textausgabe, ungültiger Cache, blockierter Speicher, Betrieb ohne JavaScript und Layoutbreiten 320, 375, 768, 1024, 1440 und 1920 Pixel.
+22 Browserprüfungen wurden am 18.12.2026 mit Playwright 1.62.1 und Chromium 158 erfolgreich ausgeführt. Abgedeckt sind Filter, Navigation, Bild, Prototyp-Link, API-Daten, Diagramm, Pagination, Cache, Fehler mit erneutem Versuch, Erhalt der Liste bei Seitenfehlern, fehlende Bibliothek, leere Sprachdaten, sichere Textausgabe, ungültiger Cache, blockierter Speicher, Betrieb ohne JavaScript und Layoutbreiten 320, 375, 768, 1024, 1440 und 1920 Pixel.
 
 Die drei echten GitHub-API-Endpunkte wurden separat erfolgreich abgerufen. Die Browserprüfungen sind auf Chromium beschränkt. Der öffentliche Stand wird nach dem abschliessenden Upload nochmals geprüft.
 
@@ -66,4 +66,9 @@ HTML und semantische Struktur stammen aus dem Einführungsteil. DOM-Manipulation
 
 ChatGPT wurde zur Unterstützung bei Code, Überarbeitung und Tests eingesetzt. GrenzGrün ist ein Teamprojekt. Die Rolle und der eigene Beitrag werden in der Projektbeschreibung angegeben. Fahrzeugdaten und Ampelpriorisierung des verlinkten Prototyps sind simuliert.
 
+## Screenshot-Ansicht
+
+Der GrenzGrün-Screenshot lässt sich in einem nativen HTML-Dialog vergrössern. Schliessen ist per Button, Escape oder Klick auf den Hintergrund möglich. Der Fokus kehrt zum Bildlink zurück. Ohne JavaScript öffnet der Link die Bilddatei.
+
 Zusätzliche Prüfungen decken die Projektsuche, kombinierte Filter, leere Ergebnisse und das Zurücksetzen ab.
+Die Bildansicht wurde zusätzlich mit Tastatur, Escape, Schliessen-Button, Hintergrundklick und bei 320 Pixeln geprüft.

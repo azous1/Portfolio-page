@@ -9,6 +9,7 @@
   <script src="./vendor/chart.umd.js" defer></script>
   <script src="./script.js" defer></script>
   <script src="./github.js" defer></script>
+  <script src="./gallery.js" defer></script>
 </head>
 
 <body>
@@ -112,6 +113,8 @@
           </ul>
 
           <figure class="project-figure">
+            <a class="screenshot-link" id="screenshot-open" href="./images/grenzgruen.png"
+              aria-label="GrenzGrün-Screenshot vergrössern">
             <img
               src="./images/grenzgruen.png"
               alt="GrenzGrün-Prototyp mit Einsatzroute, Fahrzeug und Ampelmarkierungen auf einer Karte von Bern."
@@ -119,6 +122,8 @@
               height="902"
               loading="lazy"
             >
+            </a>
+            <p class="screenshot-hint">Screenshot anklicken, um ihn zu vergrössern.</p>
             <figcaption>
               Einsatzkarte des Prototyps. Basiskarte und kleine
               Ampelmarkierungen stammen aus OpenStreetMap.
@@ -278,6 +283,16 @@
       </ul>
     </section>
   </main>
+
+  <dialog class="image-dialog" id="screenshot-dialog" aria-labelledby="screenshot-heading">
+    <div class="dialog-header">
+      <h2 id="screenshot-heading">GrenzGrün · Einsatzkarte</h2>
+      <button class="secondary-button" id="screenshot-close" type="button" autofocus>Schliessen</button>
+    </div>
+    <img src="./images/grenzgruen.png" width="1587" height="902" loading="lazy"
+      alt="Vergrösserte Einsatzkarte von GrenzGrün mit Route, Einsatzfahrzeug und Demo-Ampeln in Bern.">
+    <p>Basiskarte und Ampelpunkte aus OpenStreetMap. Fahrzeugdaten und Priorisierung sind simuliert.</p>
+  </dialog>
 
   <footer class="container site-footer">
     <p>Sefin Azou · Biel/Bienne</p>

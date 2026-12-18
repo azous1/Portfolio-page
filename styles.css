@@ -543,3 +543,57 @@ button:disabled {
 .project-filter select + label {
   margin-top: 1rem;
 }
+
+
+.screenshot-link {
+  display: block;
+  border-radius: 0.6rem;
+  cursor: zoom-in;
+}
+
+.project .screenshot-hint {
+  margin-block: 0.5rem;
+  color: var(--green);
+  font-size: 0.85rem;
+}
+
+.image-dialog {
+  width: min(96vw, 90rem);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.image-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.dialog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.image-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.image-dialog p {
+  margin-block: 1rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

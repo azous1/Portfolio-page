@@ -266,6 +266,41 @@ async function main() {
       assert.equal(await page.locator("#portfolio-title").isHidden(), true);
     });
 
+    await test("Screenshot-Dialog öffnet per Tastatur und schliesst mit Escape", async page => {
+      await page.goto(address);
+      await page.locator("#screenshot-open").focus();
+      await page.keyboard.press("Enter");
+      await page.locator("#screenshot-dialog").waitFor({ state: "visible" });
+      assert.equal(await page.locator("#screenshot-close").evaluate(e => e === document.activeElement), true);
+      await page.keyboard.press("Escape");
+      await page.locator("#screenshot-dialog").waitFor({ state: "hidden" });
+      assert.equal(await page.locator("#screenshot-open").evaluate(e => e === document.activeElement), true);
+    });
+
+    await test("Screenshot-Dialog schliesst über Button und Hintergrund", async page => {
+      await page.goto(address);
+      await page.locator("#screenshot-open").click();
+      await page.locator("#screenshot-close").click();
+      await page.locator("#screenshot-dialog").waitFor({ state: "hidden" });
+      await page.locator("#screenshot-open").click();
+      await page.mouse.click(1, 1);
+      await page.locator("#screenshot-dialog").waitFor({ state: "hidden" });
+    });
+
+    await test("Screenshot-Dialog passt auf ein kleines Handy", async page => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.goto(address);
+      await page.locator("#screenshot-open").click();
+      const dimensions = await page.locator("#screenshot-dialog").evaluate(e => ({
+        width: e.getBoundingClientRect().width,
+        content: e.scrollWidth,
+        inside: e.clientWidth
+      }));
+      assert.ok(dimensions.width <= 320);
+      assert.ok(dimensions.content <= dimensions.inside + 1);
+      await page.locator("#screenshot-close").click();
+    });
+
     for (const width of [320, 375, 768, 1024, 1440, 1920]) {
       await test("Responsive Ansicht mit API-Daten bei " + width + " Pixeln", async page => {
         await page.setViewportSize({ width, height: 900 });
