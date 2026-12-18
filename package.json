@@ -1,0 +1,12 @@
+{
+  "name": "sefin-azou-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BFH Web Engineering Portfolio",
+  "scripts": {
+    "test": "node tests/portfolio.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -6,10 +6,13 @@
   <meta name="description" content="Sefin Azou studiert Digital Business & AI an der BFH. Entdecke seine Projekte und technischen Kenntnisse.">
   <title>Sefin Azou | Digital Business &amp; AI Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/chart.umd.js" defer></script>
   <script src="./script.js" defer></script>
+  <script src="./github.js" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#start">Zum Hauptinhalt</a>
   <header class="site-header">
     <nav class="container navigation" aria-label="Hauptnavigation">
       <a class="brand" href="#start">Sefin Azou</a>
@@ -198,7 +201,9 @@
                 CSS Grid, Flexbox und Media Queries passen das
                 Layout an verschiedene Bildschirmgrössen an.
                 Ein JavaScript-Filter ermöglicht die Auswahl
-                der Projekte nach Technologie.
+                der Projekte nach Technologie. Die GitHub-Anbindung kombiniert
+                Repository-, Sprach- und Commit-Daten. Ein Diagramm zeigt
+                die Sprachanteile des Repositorys.
               </p>
             </section>
 
@@ -212,6 +217,40 @@
               </p>
             </section>
           </div>
+
+          <section class="github-panel" aria-labelledby="github-heading">
+            <h4 id="github-heading">Entwicklung auf GitHub</h4>
+            <p>Sprachverteilung und letzte Änderungen dieses Portfolios direkt aus dem öffentlichen Repository.</p>
+            <button class="button" id="github-load" type="button" hidden>GitHub-Daten laden</button>
+            <p id="github-status" role="status" aria-live="polite"></p>
+            <noscript><p>Aktiviere JavaScript, um GitHub-Daten zu laden. Der Quellcode ist über den Link unten erreichbar.</p></noscript>
+
+            <div id="github-results" hidden>
+              <dl class="repository-facts">
+                <div><dt>Repository</dt><dd id="repo-name"></dd></div>
+                <div><dt>Standardbranch</dt><dd id="repo-branch"></dd></div>
+                <div><dt>Letzter Push</dt><dd id="repo-updated"></dd></div>
+              </dl>
+
+              <h5>Sprachen im Repository</h5>
+              <p class="data-note">Anteile anhand der von GitHub erfassten Code-Bytes, einschliesslich eingebundener Bibliotheken.</p>
+              <div class="language-layout">
+                <div class="chart-container" id="language-chart-container" hidden>
+                  <canvas id="language-chart" role="img" aria-label="Sprachverteilung als Ringdiagramm. Die gleichen Werte stehen in der folgenden Liste."></canvas>
+                </div>
+                <ul id="language-list" class="language-list" aria-label="Sprachanteile"></ul>
+              </div>
+
+              <h5>Letzte Änderungen</h5>
+              <ol id="commit-list" class="commit-list"></ol>
+              <div class="commit-pagination" aria-label="Seiten der Commit-Liste">
+                <button class="secondary-button" id="commits-previous" type="button" disabled>Neuere Änderungen</button>
+                <span id="commit-page"></span>
+                <button class="secondary-button" id="commits-next" type="button" disabled>Ältere Änderungen</button>
+              </div>
+              <p class="data-note" id="github-source"></p>
+            </div>
+          </section>
 
           <a
             class="button"
@@ -229,7 +268,7 @@
       <ul class="skills-list">
         <li>HTML für die Struktur dieser Website</li>
         <li>CSS für Gestaltung und flexible Layouts</li>
-        <li>JavaScript für den Projektfilter</li>
+        <li>JavaScript für Projektfilter und REST-API-Anbindung</li>
         <li>Python und SQL aus dem Studium</li>
       </ul>
     </section>

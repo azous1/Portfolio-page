@@ -246,7 +246,9 @@ main > section + section {
   html {
     scroll-behavior: auto;
   }
-}.project-figure {
+}
+
+.project-figure {
   margin: 2rem 0;
 }
 
@@ -284,7 +286,9 @@ main > section + section {
   .project-details {
     grid-template-columns: 1fr;
   }
-}@media (max-width: 30rem) {
+}
+
+@media (max-width: 30rem) {
   .navigation {
     gap: 0.75rem;
     padding-block: 1rem;
@@ -317,7 +321,9 @@ main > section + section {
   .project .button {
     width: 100%;
   }
-}[hidden] {
+}
+
+[hidden] {
   display: none !important;
 }
 
@@ -369,4 +375,147 @@ main > section + section {
   font-size: 0.9rem;
   font-weight: 650;
   list-style: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.github-panel {
+  margin-block: 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.github-panel h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.github-panel h5 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+#github-status {
+  margin-block: 1rem;
+}
+
+#github-status[data-error="true"] {
+  color: #8b2727;
+}
+
+.repository-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.repository-facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.repository-facts dd {
+  margin: 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.language-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 15rem;
+  min-width: 0;
+}
+
+.language-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.commit-list {
+  padding-left: 1.5rem;
+}
+
+.commit-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.commit-list time {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.commit-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.secondary-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--green);
+}
+
+.secondary-button:hover:enabled {
+  background: #eef4ef;
+}
+
+.github-panel .data-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 48rem) {
+  .repository-facts,
+  .language-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    max-width: 18rem;
+  }
 }
